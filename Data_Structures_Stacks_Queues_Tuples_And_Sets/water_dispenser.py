@@ -4,7 +4,7 @@ liters = int(input())
 names = input()
 queue = deque()
 
-while names == "Start":
+while names != "Start":
     queue.append(names)
     names = input()
 
@@ -16,9 +16,9 @@ while data != "End":
         liters += liter_to_fill
     elif data.isdigit():
         names = queue.popleft()
-        liter_wated = int(data)
-        if liter_wated <= liters:
-            liters -= liter_wated
+        liter_wanted = int(data)
+        if liter_wanted <= liters:
+            liters -= liter_wanted
             print(f"{names} got water")
         else:
             print(f"{names} must wait")
