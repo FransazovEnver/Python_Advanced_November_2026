@@ -17,3 +17,10 @@ for row_index in range(number):
 
 print(principal_sum)
 print(secondary_sum)
+
+###second solution
+
+for index in range(number):
+    principal_sum += matrix[index][index]
+
+print(principal_sum)
