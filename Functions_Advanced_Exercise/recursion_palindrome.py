@@ -5,7 +5,7 @@ def palindrome(word, index):
 
     opposite_index = len(word) - 1 - index
     if word[index] != word[opposite_index]:
-        return f"{word} is not palindrome"
+        return f"{word} is not a palindrome"
 
     return palindrome(word, index + 1)
 
