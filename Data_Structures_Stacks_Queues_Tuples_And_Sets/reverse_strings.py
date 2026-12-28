@@ -1,4 +1,5 @@
-string = list(input())
 
-while string:
-    print(string.pop(), end="")
+text = list(input())
+
+while text:
+    print(text.pop(), end="")
