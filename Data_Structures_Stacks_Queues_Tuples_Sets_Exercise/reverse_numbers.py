@@ -1,14 +1,6 @@
-stack = list(map(int, input().split()))
+numbers = input().split()
+stack = []
+while numbers:
+    stack.append(numbers.pop())
 
-#for _ in range(len(stack)):
-
-#    print(stack.pop(), end=' ')
-
-#second solution
-
-reversed_stack = []
-
-for _ in range(len(stack)):
-    number = stack.pop()
-    reversed_stack.append(number)
-print(*reversed_stack)
+print(*stack, end="")
