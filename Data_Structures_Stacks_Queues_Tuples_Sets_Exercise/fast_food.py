@@ -1,17 +1,17 @@
 from collections import deque
 
 quantity_of_food = int(input())
-orders = deque(map(int, input().split()))
+numbers = deque(map(int, input().split()))
 
-print(max(orders))
+print(max(numbers))
 
-for _ in range(len(orders)):
-    current_order = orders[0]
+for _ in range(len(numbers)):
+    current_order = numbers[0]
     if current_order > quantity_of_food:
         break
-    quantity_of_food -= orders.popleft()
+    quantity_of_food -= numbers.popleft()
 
-if orders:
-    print('Orders left:', *orders)
+if numbers:
+    print("Orders left:", *numbers)
 else:
-    print('Orders complete')
+    print("Orders complete")
