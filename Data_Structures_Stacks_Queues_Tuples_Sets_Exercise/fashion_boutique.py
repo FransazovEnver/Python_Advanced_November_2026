@@ -1,14 +1,21 @@
-box_of_clothes = list(map(int, input().split()))
-capacity_of_rack = int(input())
+clothes_box_stack = list(map(int, input().split()))
+rack_capacity = int(input())
+element_sum = 0
+racks = 0
 
-number_of_racks = 0
-used_capacity = 0
+while clothes_box_stack:
+    element = clothes_box_stack.pop()
+    element_sum += element
 
-for _ in range(len(box_of_clothes)):
-    clothing_value = box_of_clothes.pop()
-    if number_of_racks == 0 or used_capacity == capacity_of_rack or used_capacity + clothing_value > capacity_of_rack:
-        number_of_racks += 1
-        used_capacity = 0
+    if element_sum == rack_capacity:
+        racks += 1
+        element_sum = 0
+    elif element_sum > rack_capacity:
+        clothes_box_stack.append(element)
+        racks += 1
+        element_sum = 0
 
-    used_capacity += clothing_value
-print(number_of_racks)
+    if not clothes_box_stack and element_sum > 0:
+        racks +=  1
+
+print(racks)
